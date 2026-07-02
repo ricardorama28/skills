@@ -21,16 +21,12 @@ skills/
 
 ```bash
 git clone https://github.com/ricardorama28/skills.git ~/skills
-
-# Asegurate de que existan los destinos
-mkdir -p ~/.claude/agents ~/.claude/skills
-
-# Copiar agentes y skills al home global de Claude
-cp -r ~/skills/agents/*  ~/.claude/agents/
-cp -r ~/skills/skills/*  ~/.claude/skills/
+~/skills/install.sh
 ```
 
-Listo: los 2 agentes y la skill quedan globales para todos tus proyectos.
+Listo: `install.sh` symlinkea `~/.claude/agents` y `~/.claude/skills` al repo,
+así que los 2 agentes y la skill quedan globales para todos tus proyectos.
+Como son symlinks, cualquier `git pull` posterior se refleja al instante sin recopiar.
 
 > **Importante — qué es `~/.claude/`:**
 > `~/.claude/` es el home **real** de tu usuario en la **app de escritorio** de Claude Code
@@ -43,11 +39,10 @@ Listo: los 2 agentes y la skill quedan globales para todos tus proyectos.
 ## Actualizar el kit más adelante
 
 ```bash
-cd ~/skills
-git pull
-cp -r ~/skills/agents/*  ~/.claude/agents/
-cp -r ~/skills/skills/*  ~/.claude/skills/
+~/skills/install.sh
 ```
+
+El script hace `git pull --ff-only` y re-enlaza los symlinks (idempotente).
 
 ## Origen de la skill
 
